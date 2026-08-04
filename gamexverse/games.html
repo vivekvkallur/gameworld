@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GameVerse X | Games</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#050816;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#0b1020;
+}
+
+::-webkit-scrollbar-thumb{
+    background:linear-gradient(#00ffff,#00ff99);
+    border-radius:20px;
+}
+
+/* Header */
+
+header{
+
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:18px 70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,.45);
+    backdrop-filter:blur(15px);
+    z-index:1000;
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.logo{
+
+    font-family:'Orbitron',sans-serif;
+    font-size:28px;
+    color:#00ffff;
+    font-weight:900;
+    letter-spacing:2px;
+    text-shadow:0 0 15px cyan;
+
+}
+
+.logo i{
+
+    margin-right:10px;
+
+}
+
+nav{
+
+    display:flex;
+    gap:35px;
+
+}
+
+nav a{
+
+    color:white;
+    text-decoration:none;
+    transition:.35s;
+    position:relative;
+
+}
+
+nav a::after{
+
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    left:0;
+    bottom:-5px;
+    background:#00ffff;
+    transition:.35s;
+
+}
+
+nav a:hover::after,
+nav a.active::after{
+
+    width:100%;
+
+}
+
+nav a:hover,
+nav a.active{
+
+    color:#00ffff;
+
+}
+
+/* Hero */
+
+.hero{
+
+    height:70vh;
+    background:url("images/hero-games.jpg") center/cover no-repeat;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+}
+
+.overlay{
+
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.65);
+
+}
+
+.hero-content{
+
+    position:relative;
+    z-index:10;
+
+}
+
+.hero-content h1{
+
+    font-family:'Orbitron',sans-serif;
+    font-size:70px;
+    text-shadow:
+        0 0 20px cyan,
+        0 0 50px cyan;
+
+}
+
+.hero-content p{
+
+    margin-top:20px;
+    font-size:20px;
+    color:#ddd;
+    max-width:750px;
+
+}
+
+/* Search */
+
+.search-section{
+
+    padding:70px 8% 30px;
+
+}
+
+.search-box{
+
+    max-width:700px;
+    margin:auto;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    display:flex;
+    align-items:center;
+    padding:18px 25px;
+    border-radius:50px;
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.search-box i{
+
+    color:#00ffff;
+    font-size:22px;
+
+}
+
+.search-box input{
+
+    flex:1;
+    background:none;
+    border:none;
+    outline:none;
+    color:white;
+    margin-left:15px;
+    font-size:18px;
+
+}
+
+/* Categories */
+
+.categories{
+
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+    padding:0 8% 70px;
+
+}
+
+.categories button{
+
+    padding:12px 30px;
+    border:none;
+    border-radius:40px;
+    background:#111827;
+    color:white;
+    cursor:pointer;
+    transition:.35s;
+    font-weight:600;
+
+}
+
+.categories button:hover,
+.categories button.active{
+
+    background:linear-gradient(90deg,#00ffff,#00ff99);
+    color:#000;
+    box-shadow:0 0 20px cyan;
+
+}
+
+/* Games Grid */
+
+.games-container{
+
+    padding:0 8% 100px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(340px,1fr));
+
+    gap:35px;
+
+}
+
+/* Game Card */
+
+.game-card{
+
+    background:rgba(255,255,255,.05);
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.45s;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.35);
+
+}
+
+.game-card:hover{
+
+    transform:translateY(-12px);
+
+    border-color:#00ffff;
+
+    box-shadow:
+    0 0 25px rgba(0,255,255,.45),
+    0 0 60px rgba(0,255,255,.25);
+
+}
+
+.game-card img{
+
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.45s;
+
+}
+
+.game-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+.content{
+
+    padding:25px;
+
+}
+
+.content h2{
+
+    font-family:'Orbitron',sans-serif;
+    font-size:24px;
+    margin-bottom:15px;
+
+}
+
+.content p{
+
+    color:#d6d6d6;
+    line-height:1.8;
+    margin-bottom:20px;
+
+}
+
+.rating{
+
+    color:#FFD700;
+    font-size:22px;
+    margin-bottom:20px;
+
+}
+/* ==========================================
+   BUTTONS
+========================================== */
+
+.buttons{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.buttons button{
+    padding:12px 24px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(90deg,#00ffff,#00ff99);
+    color:#000;
+    font-weight:700;
+    cursor:pointer;
+    transition:.35s;
+}
+
+.buttons button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 20px cyan;
+}
+
+.buttons .secondary{
+    background:transparent;
+    color:#00ffff;
+    border:2px solid #00ffff;
+}
+
+.buttons .secondary:hover{
+    background:#00ffff;
+    color:#000;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer{
+    background:#030712;
+    padding:60px 20px;
+    text-align:center;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+.footer-content h2{
+    font-family:'Orbitron',sans-serif;
+    color:#00ffff;
+    font-size:36px;
+    margin-bottom:15px;
+    text-shadow:0 0 15px cyan;
+}
+
+.footer-content p{
+    color:#d6d6d6;
+    margin:10px 0;
+}
+
+.social{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    margin:30px 0;
+}
+
+.social a{
+    width:55px;
+    height:55px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(255,255,255,.05);
+    border-radius:50%;
+    color:#00ffff;
+    text-decoration:none;
+    font-size:24px;
+    transition:.35s;
+}
+
+.social a:hover{
+    background:#00ffff;
+    color:#000;
+    transform:translateY(-8px);
+    box-shadow:0 0 20px cyan;
+}
+
+/* ==========================================
+   CARD GLOW EFFECT
+========================================== */
+
+.game-card::{
+    content:"";
+    position:relative;
+    inset:-2px;
+    background:linear-gradient(
+        45deg,
+        transparent,
+        rgba(0,255,255,.3),
+        transparent
+    );
+    opacity:0;
+    transition:.4s;
+    z-index:-1;
+}
+
+.game-card:hover::before{
+    opacity:1;
+}
+
+/* ==========================================
+   SEARCH BAR FOCUS
+========================================== */
+
+.search-box:focus-within{
+    border:1px solid #00ffff;
+    box-shadow:0 0 20px rgba(0,255,255,.4);
+}
+
+/* ==========================================
+   SMOOTH ANIMATIONS
+========================================== */
+
+.game-card,
+.search-box,
+.categories button{
+    transition:all .4s ease;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media(max-width:992px){
+
+header{
+    padding:18px 30px;
+}
+
+.hero-content h1{
+    font-size:48px;
+}
+
+.games-container{
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+}
+
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+    gap:20px;
+}
+
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+}
+
+.hero{
+    height:55vh;
+}
+
+.hero-content h1{
+    font-size:36px;
+}
+
+.hero-content p{
+    font-size:16px;
+}
+
+.search-box{
+    padding:15px 20px;
+}
+
+.games-container{
+    grid-template-columns:1fr;
+}
+
+.buttons{
+    flex-direction:column;
+}
+
+.buttons button{
+    width:100%;
+}
+
+}
+
+@media(max-width:500px){
+
+.logo{
+    font-size:22px;
+}
+
+.hero-content h1{
+    font-size:28px;
+}
+
+.hero-content p{
+    font-size:14px;
+}
+
+.search-box input{
+    font-size:15px;
+}
+
+.categories{
+    gap:10px;
+}
+
+.categories button{
+    padding:10px 18px;
+    font-size:14px;
+}
+
+.social{
+    gap:12px;
+}
+
+.social a{
+    width:45px;
+    height:45px;
+    font-size:18px;
+}
+
+}
+
+/* ==========================================
+   FADE IN ANIMATION
+========================================== */
+
+@keyframes fadeUp{
+
+from{
+    opacity:0;
+    transform:translateY(40px);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+/* ==========================================
+   HERO TITLE GLOW
+========================================== */
+
+.hero-content h1{
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+
+from{
+    text-shadow:
+    0 0 10px cyan,
+    0 0 20px cyan;
+}
+
+to{
+    text-shadow:
+    0 0 20px cyan,
+    0 0 40px cyan,
+    0 0 60px cyan;
+}
+
+}
+
+/* ==========================================
+   END OF CSS
+========================================== */
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="logo">
+
+<i class="fa-solid fa-gamepad"></i>
+
+GAMEVERSE X
+
+</div>
+
+<nav>
+
+<a href="index.html">Home</a>
+<a href="games.html" class="active">Games</a>
+<a href="#">News</a>
+<a href="#">Gallery</a>
+<a href="#">Contact</a>
+
+</nav>
+
+</header>
+
+<!-- HERO -->
+
+<section id="home" class="hero"> 
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<h1>EXPLORE THE BEST GAMES</h1>
+
+<p>
+
+Discover the world's most popular games,
+watch trailers and visit their official websites.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- SEARCH -->
+
+<section class="search-section">
+
+<div class="search-box">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input type="text"
+id="searchGame"
+placeholder="Search Games...">
+
+</div>
+
+</section>
+
+<!-- CATEGORY -->
+
+<section class="categories">
+
+<button class="active">All</button>
+<button>Action</button>
+<button>Adventure</button>
+<button>Racing</button>
+<button>FPS</button>
+<button>RPG</button>
+
+</section>
+
+<!-- GAME LIST -->
+
+<section class="games-container">
+
+<!-- GTA 6 -->
+
+<div class="game-card">
+
+<img src="gta6.jpg">
+
+<div class="content">
+
+<h2>Grand Theft Auto VI</h2>
+
+<p>
+
+Rockstar's biggest open-world experience ever.
+
+</p>
+
+<div class="rating">
+
+★★★★★
+
+</div>
+
+<div class="buttons">
+
+<a href="https://www.rockstargames.com/VI"
+target="_blank">
+
+<button>
+
+Official Website
+
+</button>
+
+</a>
+
+<a href="https://www.youtube.com/results?search_query=GTA+6+Trailer"
+target="_blank">
+
+<button class="secondary">
+
+Watch Trailer
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- VALORANT -->
+
+<div class="game-card">
+
+<img src="valorant.jpg">
+
+<div class="content">
+
+<h2>Valorant</h2>
+
+<p>
+
+5v5 tactical shooter from Riot Games.
+
+</p>
+
+<div class="rating">
+
+★★★★★
+
+</div>
+
+<div class="buttons">
+
+<a href="https://playvalorant.com/"
+target="_blank">
+
+<button>
+
+Official Website
+
+</button>
+
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Valorant+Trailer"
+target="_blank">
+
+<button class="secondary">
+
+Watch Trailer
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MINECRAFT -->
+
+<div class="game-card">
+
+<img src="minecraft.jpg">
+
+<div class="content">
+
+<h2>Minecraft</h2>
+
+<p>
+
+Create anything in an infinite block world.
+
+</p>
+
+<div class="rating">
+
+★★★★★
+
+</div>
+
+<div class="buttons">
+
+<a href="https://www.minecraft.net/"
+target="_blank">
+
+<button>
+
+Official Website
+
+</button>
+
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Minecraft+Trailer"
+target="_blank">
+
+<button class="secondary">
+
+Watch Trailer
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CALL OF DUTY -->
+
+<div class="game-card">
+
+<img src="cod.jpg">
+
+<div class="content">
+
+<h2>Call Of Duty</h2>
+
+<p>
+
+Fast-paced FPS with realistic combat.
+
+</p>
+
+<div class="rating">
+
+★★★★★
+
+</div>
+
+<div class="buttons">
+
+<a href="https://www.callofduty.com/"
+target="_blank">
+
+<button>
+
+Official Website
+
+</button>
+
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Call+Of+Duty+Trailer"
+target="_blank">
+
+<button class="secondary">
+
+Watch Trailer
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CYBERPUNK -->
+
+<div class="game-card">
+
+<img src="cyber.jpg">
+
+<div class="content">
+
+<h2>Cyberpunk 2077</h2>
+
+<p>
+
+A futuristic open-world RPG.
+
+</p>
+
+<div class="rating">
+
+★★★★★
+
+</div>
+
+<div class="buttons">
+
+<a href="https://www.cyberpunk.net/"
+target="_blank">
+
+<button>
+
+Official Website
+
+</button>
+
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Cyberpunk+2077+Trailer"
+target="_blank">
+
+<button class="secondary">
+
+Watch Trailer
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FORZA -->
+
+<div class="game-card">
+
+<img src="forza.jpg">
+
+<div class="content">
+
+<h2>Forza Horizon 5</h2>
+
+<p>
+
+The ultimate open-world racing experience.
+
+</p>
+
+<div class="rating">
+
+★★★★★
+
+</div>
+
+<div class="buttons">
+
+<a href="https://forza.net/"
+target="_blank">
+
+<button>
+
+Official Website
+
+</button>
+
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Forza+Horizon+5+Trailer"
+target="_blank">
+
+<button class="secondary">
+
+Watch Trailer
+
+</button>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+<!-- BLACK MYTH WUKONG -->
+
+<div class="game-card">
+
+<img src="wukong.jpg" alt="Black Myth Wukong">
+
+<div class="content">
+
+<h2>Black Myth: Wukong</h2>
+
+<p>
+Embark on an epic action RPG adventure inspired by Journey to the West.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="buttons">
+
+<a href="https://www.heishenhua.com/" target="_blank">
+<button>Official Website</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Black+Myth+Wukong+Trailer" target="_blank">
+<button class="secondary">Watch Trailer</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RED DEAD REDEMPTION 2 -->
+
+<div class="game-card">
+
+<img src="red2.jpg" alt="Red Dead Redemption 2">
+
+<div class="content">
+
+<h2>Red Dead Redemption 2</h2>
+
+<p>
+Live the life of outlaw Arthur Morgan in Rockstar's western masterpiece.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="buttons">
+
+<a href="https://www.rockstargames.com/reddeadredemption2/" target="_blank">
+<button>Official Website</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Red+Dead+Redemption+2+Trailer" target="_blank">
+<button class="secondary">Watch Trailer</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ELDEN RING -->
+
+<div class="game-card">
+
+<img src="elden.jpg" alt="Elden Ring">
+
+<div class="content">
+
+<h2>Elden Ring</h2>
+
+<p>
+Explore a vast fantasy world created by FromSoftware and George R. R. Martin.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="buttons">
+
+<a href="https://en.bandainamcoent.eu/elden-ring/elden-ring" target="_blank">
+<button>Official Website</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Elden+Ring+Trailer" target="_blank">
+<button class="secondary">Watch Trailer</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- EA SPORTS FC 26 -->
+
+<div class="game-card">
+
+<img src="fc26.jpg" alt="EA Sports FC 26">
+
+<div class="content">
+
+<h2>EA Sports FC 26</h2>
+
+<p>
+Experience realistic football with updated teams, stadiums and gameplay.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="buttons">
+
+<a href="https://www.ea.com/games/ea-sports-fc" target="_blank">
+<button>Official Website</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=EA+Sports+FC+26+Trailer" target="_blank">
+<button class="secondary">Watch Trailer</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ASSASSIN'S CREED SHADOWS -->
+
+<div class="game-card">
+
+<img src="acs1.jpg" alt="Assassin's Creed Shadows">
+
+<div class="content">
+
+<h2>Assassin's Creed Shadows</h2>
+
+<p>
+Explore feudal Japan in Ubisoft's next-generation Assassin's Creed adventure.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="buttons">
+
+<a href="https://www.ubisoft.com/game/assassins-creed/shadows" target="_blank">
+<button>Official Website</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Assassins+Creed+Shadows+Trailer" target="_blank">
+<button class="secondary">Watch Trailer</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MARVEL RIVALS -->
+
+<div class="game-card">
+
+<img src="marvel.jpg" alt="Marvel Rivals">
+
+<div class="content">
+
+<h2>Marvel Rivals</h2>
+
+<p>
+Join epic 6v6 superhero battles featuring your favorite Marvel characters.
+</p>
+
+<div class="rating">
+★★★★★
+</div>
+
+<div class="buttons">
+
+<a href="https://www.marvelrivals.com/" target="_blank">
+<button>Official Website</button>
+</a>
+
+<a href="https://www.youtube.com/results?search_query=Marvel+Rivals+Trailer" target="_blank">
+<button class="secondary">Watch Trailer</button>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-content">
+
+<h2>GAMEVERSE X</h2>
+
+<p>
+Discover. Play. Conquer.
+</p>
+
+<div class="social">
+
+<a href="#"><i class="fab fa-facebook"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-discord"></i></a>
+
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+<a href="#"><i class="fab fa-x-twitter"></i></a>
+
+</div>
+
+<p class="copyright">
+
+© 2026 GameVerse X. All Rights Reserved.
+
+</p>
+
+</div>
+
+</footer>
+<script>
+window.addEventListener("scroll", () => {
+
+    const header = document.querySelector("header");
+
+    if (window.scrollY > 50) {
+
+        header.style.background = "rgba(0,0,0,.90)";
+        header.style.boxShadow = "0 0 20px rgba(0,255,255,.25)";
+
+    } else {
+
+        header.style.background = "rgba(0,0,0,.45)";
+        header.style.boxShadow = "none";
+
+    }
+
+});
+
+// ---------------- Live Search ----------------
+
+const searchInput = document.getElementById("searchGame");
+
+const gameCards = document.querySelectorAll(".game-card");
+
+if (searchInput) {
+
+    searchInput.addEventListener("keyup", function () {
+
+        const value = this.value.toLowerCase();
+
+        gameCards.forEach(card => {
+
+            const title = card.querySelector("h2").textContent.toLowerCase();
+
+            if (title.includes(value)) {
+
+                card.style.display = "block";
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+}
+
+// ---------------- Category Buttons ----------------
+
+const categoryButtons = document.querySelectorAll(".categories button");
+
+categoryButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        categoryButtons.forEach(btn => {
+
+            btn.classList.remove("active");
+
+        });
+
+        button.classList.add("active");
+
+    });
+
+});
+
+// ---------------- Scroll Reveal ----------------
+
+const revealElements = document.querySelectorAll(".game-card");
+
+function revealCards() {
+
+    revealElements.forEach(card => {
+
+        const top = card.getBoundingClientRect().top;
+
+        if (top < window.innerHeight - 100) {
+
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+
+        }
+
+    });
+
+}
+
+// Initial hidden state
+
+revealElements.forEach(card => {
+
+    card.style.opacity = "0";
+    card.style.transform = "translateY(50px)";
+    card.style.transition = ".8s ease";
+
+});
+
+window.addEventListener("scroll", revealCards);
+
+revealCards();
+
+// ---------------- Smooth Hover Glow ----------------
+
+gameCards.forEach(card => {
+
+    card.addEventListener("mouseenter", () => {
+
+        card.style.boxShadow =
+            "0 0 35px rgba(0,255,255,.55)";
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.boxShadow =
+            "0 10px 30px rgba(0,0,0,.35)";
+
+    });
+
+});
+
+// ---------------- Hero Animation ----------------
+
+const heroTitle = document.querySelector(".hero h1");
+
+if (heroTitle) {
+
+    const text = heroTitle.textContent;
+
+    heroTitle.textContent = "";
+
+    let i = 0;
+
+    function typeText() {
+
+        if (i < text.length) {
+
+            heroTitle.textContent += text.charAt(i);
+
+            i++;
+
+            setTimeout(typeText, 70);
+
+        }
+
+    }
+
+    typeText();
+
+}
+
+console.log("🎮 GameVerse X - Games Page Loaded");
+const topBtn = document.createElement("button");
+
+topBtn.id = "topBtn";
+topBtn.innerHTML = "⬆";
+
+document.body.appendChild(topBtn);
+
+topBtn.style.position = "fixed";
+topBtn.style.bottom = "30px";
+topBtn.style.right = "30px";
+topBtn.style.width = "55px";
+topBtn.style.height = "55px";
+topBtn.style.border = "none";
+topBtn.style.borderRadius = "50%";
+topBtn.style.background = "#00ffff";
+topBtn.style.color = "#000";
+topBtn.style.fontSize = "22px";
+topBtn.style.cursor = "pointer";
+topBtn.style.display = "none";
+topBtn.style.zIndex = "9999";
+topBtn.style.boxShadow = "0 0 20px cyan";
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 400) {
+
+        topBtn.style.display = "block";
+
+    } else {
+
+        topBtn.style.display = "none";
+
+    }
+
+});
+
+topBtn.onclick = () => {
+
+    window.scrollTo({
+
+        top: 0,
+        behavior: "smooth"
+
+    });
+
+};
+
+// ---------------- Button Ripple Effect ----------------
+
+document.querySelectorAll("button").forEach(button => {
+
+    button.addEventListener("click", function (e) {
+
+        const ripple = document.createElement("span");
+
+        ripple.classList.add("ripple");
+
+        const rect = this.getBoundingClientRect();
+
+        ripple.style.left = (e.clientX - rect.left) + "px";
+        ripple.style.top = (e.clientY - rect.top) + "px";
+
+        this.appendChild(ripple);
+
+        setTimeout(() => {
+
+            ripple.remove();
+
+        }, 600);
+
+    });
+
+});
+
+// ---------------- Floating Cards ----------------
+
+gameCards.forEach((card, index) => {
+
+    card.animate(
+
+        [
+
+            {
+                transform: "translateY(0px)"
+            },
+
+            {
+                transform: "translateY(-10px)"
+            },
+
+            {
+                transform: "translateY(0px)"
+            }
+
+        ],
+
+        {
+
+            duration: 3500 + index * 250,
+
+            iterations: Infinity
+
+        }
+
+    );
+
+});
+
+// ---------------- Random Glow ----------------
+
+setInterval(() => {
+
+    gameCards.forEach(card => {
+
+        const glow = Math.random() * 20 + 15;
+
+        card.style.boxShadow =
+            `0 0 ${glow}px rgba(0,255,255,.45)`;
+
+    });
+
+}, 2500);
+
+// ---------------- Category Hover ----------------
+
+categoryButtons.forEach(button => {
+
+    button.addEventListener("mouseenter", () => {
+
+        button.style.transform = "scale(1.08)";
+
+    });
+
+    button.addEventListener("mouseleave", () => {
+
+        button.style.transform = "scale(1)";
+
+    });
+
+});
+
+// ---------------- Search Animation ----------------
+
+if (searchInput) {
+
+    searchInput.addEventListener("focus", () => {
+
+        document.querySelector(".search-box").style.boxShadow =
+            "0 0 25px cyan";
+
+    });
+
+    searchInput.addEventListener("blur", () => {
+
+        document.querySelector(".search-box").style.boxShadow =
+            "none";
+
+    });
+
+}
+
+// ---------------- Footer Year ----------------
+
+const copyright = document.querySelector(".copyright");
+
+if (copyright) {
+
+    copyright.innerHTML =
+        "© " +
+        new Date().getFullYear() +
+        " GameVerse X. All Rights Reserved.";
+
+}
+
+// ---------------- Loading Animation ----------------
+
+window.addEventListener("load", () => {
+
+    document.body.style.opacity = "0";
+
+    setTimeout(() => {
+
+        document.body.style.transition = "opacity .8s ease";
+
+        document.body.style.opacity = "1";
+
+    }, 100);
+
+});
+
+// ---------------- Console ----------------
+
+console.log("🚀 GameVerse X Premium Games Loaded Successfully!");
+</script>
+
+</body>
+
+</html>
